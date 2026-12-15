@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ananta Round</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b2a4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ananta Round">
+<style>
+body{margin:0;font-family:system-ui,Arial,sans-serif;background:#1b2a4a;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+.box{padding:24px;max-width:420px}
+img{width:96px;height:96px;border-radius:20px}
+a.btn{display:inline-block;margin-top:16px;padding:12px 22px;background:#fff;color:#1b2a4a;border-radius:10px;text-decoration:none;font-weight:700}
+.small{opacity:.8;font-size:14px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="box">
+  <img src="icon-192.png" alt="Ananta Round">
+  <h2>Ananta NICU / PICU Round</h2>
+  <div id="msg" class="small">Opening the app...</div>
+  <a id="go" class="btn" href="#" style="display:none">Open the app</a>
+</div>
+<script src="config.js"></script>
+<script>
+(function () {
+  var url = window.ANANTA_APP_URL || '', ok = /^https:\/\/script\.google\.com\/.+\/exec/.test(url);
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
+  var msg = document.getElementById('msg'), go = document.getElementById('go');
+  if (!ok) { msg.textContent = 'The app link is not set yet. Ask the administrator to edit config.js in the repository.'; return; }
+  go.href = url; go.style.display = 'inline-block';
+  setTimeout(function () { location.replace(url); }, 400);
+})();
+</script>
+</body>
+</html>
