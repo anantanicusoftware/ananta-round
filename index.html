@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ananta Round</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b2a4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ananta Round">
+<style>
+body{margin:0;font-family:system-ui,Arial,sans-serif;background:#1b2a4a;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+.box{padding:24px;max-width:420px}
+img{width:96px;height:96px;border-radius:20px}
+a.btn{display:inline-block;margin-top:16px;padding:12px 22px;background:#fff;color:#1b2a4a;border-radius:10px;text-decoration:none;font-weight:700}
+.small{opacity:.8;font-size:14px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="box">
+  <img src="icon-192.png" alt="Ananta Round">
+  <h2>Ananta NICU / PICU Round</h2>
+  <div id="msg" class="small"></div>
+  <a id="inst" class="btn" href="#" style="display:none">Install this app</a><br>
+  <a id="go" class="btn" href="#" style="display:none;background:transparent;color:#fff;border:1px solid #fff">Open the app</a>
+  <div id="how" class="small" style="display:none">If there is no Install button: Chrome menu (three dots) &gt; Add to Home screen &gt; Install. On iPhone or iPad: Share &gt; Add to Home Screen.</div>
+</div>
+<script src="config.js"></script>
+<script>
+(function () {
+  var url = window.ANANTA_APP_URL || '', ok = /^https:\/\/script\.google\.com\/.+\/exec/.test(url);
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
+  var msg = document.getElementById('msg'), go = document.getElementById('go'), inst = document.getElementById('inst'), how = document.getElementById('how');
+  if (!ok) { msg.textContent = 'The app link is not set yet. Ask the administrator to edit config.js in the repository.'; return; }
+  var installed = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  if (installed) { msg.textContent = 'Opening the app...'; location.replace(url); return; }
+  // opened in a normal browser tab: stay here so the app can be installed from this page
+  msg.textContent = 'Install this page on your device, then open it from the icon.';
+  go.href = url; go.style.display = 'inline-block'; how.style.display = 'block';
+  var ev = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ev = e; inst.style.display = 'inline-block'; });
+  inst.onclick = function (e) { e.preventDefault(); if (ev) { ev.prompt(); } };
+})();
+</script>
+</body>
+</html>
